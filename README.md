@@ -1,80 +1,144 @@
-# WegDamit
+<div align="center">
+  <img src="docs/wegdamit.png" width="104" alt="">
+  <h1>WegDamit</h1>
+  <p><strong>Turn a camera roll full of stuff into German listings for Kleinanzeigen and Vinted.</strong></p>
+  <p>A Mac app for sorting photos, finding an asking price and answering “Was letzte Preis?”</p>
+  <p><a href="https://github.com/jurekbarth/weg-damit/releases/download/v1.7/WegDamit-1.7-macOS.zip"><strong>Download WegDamit 1.7 for Mac ↓</strong></a> &nbsp; · &nbsp; <a href="#get-started">Get started</a> &nbsp; · &nbsp; <a href="#choose-your-ai">Choose your AI</a></p>
+  <p><sub>macOS 15+ &nbsp; · &nbsp; Apple silicon &amp; Intel &nbsp; · &nbsp; Signed &amp; notarized</sub></p>
+</div>
 
-Personal Universal Mac app for preparing German Kleinanzeigen and Vinted listings. macOS 15 or later. Run `./build.sh` from this directory with Xcode and the cache environment in ~/.zshenv. Launch with `open build/WegDamit.app`. No package dependencies. The build is locally signed.
+## The photos are done. Why is everything still in the hallway?
 
-## First sale
+You took 40 photos on Sunday. Now you have to remember which charger goes with which device, check what other people are asking, describe every scratch and write it all over again for a second marketplace.
 
-1. Drag one item's image files from Finder or use New item. For iCloud photos, download them to the Mac first. Add notes about wear, tests, missing accessories and pickup. Click Research & write.
-2. AI batch import sends thumbnails to the selected grouping provider. After review it prepares each listing with the providers chosen in Routing. Review the groups. Click a photo to inspect it or move it between drafts. The last photo can be copied to another draft, then the redundant draft can be deleted. Stop cancels pending work. Generate pending continues untitled drafts.
-3. Answer questions in the notes and regenerate before making manual edits. Regeneration replaces both descriptions and title, retaining any asking price already set. Review all condition claims. Check pricing links and choose an amount. The private minimum guides replies only.
-4. Export writes ordered, resized JPEG copies and Anzeigen.txt into a new folder. Upload the JPEGs yourself and copy the matching title, price and description. Mark the relevant marketplaces under Sale.
-5. Paste a buyer message or use a cropped screenshot in Replies. Check the draft, copy and send manually. Save as sent keeps context. History is per item, so clear the conversation when switching buyers. The pin keeps the window on top.
-6. Record the final price and marketplace. Remove active listings manually. Recent sold items inform subsequent estimates.
+**Drop the whole batch into WegDamit.** It groups the photos by item and pauses so you can fix a mix-up or add a detail only you know. Then it drafts a separate German description for each marketplace while you review the first item.
 
-## Data and limits
+### A few words are enough
 
-The app stores plain JSON and photo copies under ~/Library/Application Support/WegDamit. Original files stay untouched. Back up the entire directory together. Do not run multiple instances against the same directory. The app is unsandboxed so it can start the selected command-line tools. It does not sign in to marketplaces or send messages.
+Imagine selling a pair of headphones. Drop in the photos and jot down what the pictures can’t tell you.
 
-The default provider uses Codex CLI with ChatGPT login, an ephemeral session, a temporary working directory and no API-key fallback. Tested with Codex CLI 0.174.0. Usage counts toward your account, including any account-level extra usage you have enabled. Listing generation sends resized images, notes and recent sale summaries to the listing provider. Combined Codex generation and research can search in the same request. Reply drafts use the screenshot or message, listing, private pricing rules and recent saved messages. Crop identifying details before sharing. Codex and Claude process their inputs remotely. The assistant can misread defects, prices, sales status and buyer intent. Check all outputs before use. Source links are model supplied and may expire.
+| | Example |
+|---|---|
+| **Your notes** | Sony WH-1000XM4, Kratzer links, kein Kabel, Akku nicht getestet |
+| **Kleinanzeigen draft** | Ich verkaufe meine Sony WH-1000XM4. Die linke Hörmuschel hat einen Kratzer. Zur Akkulaufzeit kann ich nichts sagen, da ich sie nicht getestet habe. Ein Kabel ist nicht dabei. |
+| **Vinted draft** | Sony WH-1000XM4 mit einem Kratzer an der linken Hörmuschel. Ohne Kabel. Akku nicht getestet. |
+| **Buyer** | Wie lange hält der Akku noch? |
+| **Suggested reply** | Hi! Die Akkulaufzeit habe ich nicht getestet, deshalb kann ich dir leider keine genaue Dauer nennen. |
 
-Run `./check.sh` for offline checks. Optional `./check.sh --live` and `./check.sh --prices` use ChatGPT allowance with synthetic data.
+WegDamit asks about missing details and flags possible defects for review. When you use **Copy** or **Export**, it adds a short German private-sale clause to each description.
 
-## AI settings and publishing
+## From “What’s it worth?” to “Sold”
 
-Click AI settings at the bottom of the sidebar or press Command-comma. The picker reads visible image-capable entries in the local Codex model cache. Choose a specific model to adjust reasoning. Web research can be disabled for new drafts. Enter an asking price manually in that case.
+- **Pick a price you can explain.** Review comparable offers, open the sources and set your asking price. Refresh prices later without losing your edits. Active offers show asking prices. Final sale prices can differ.
+- **Keep your minimum to yourself.** Set a private floor, then paste a message or use a cropped screenshot. WegDamit drafts a German reply with your negotiating limits in mind. You decide what to send.
+- **Prepare a whole clear-out in one go.** Export all unsold items or just the ones you’ve filtered for. Each gets a folder of ordered, resized JPEGs and an `Anzeigen.txt` with the price and both descriptions. Your originals stay untouched.
+- **Know what’s still for sale.** Track Kleinanzeigen and Vinted separately. Record the final price and where the item sold so your own sales can inform future estimates.
 
-The optional daily budget is a threshold checked before each inference call, including grouping and replies. It counts completed turns reported by this app only, summing input (including cached tokens) and output. It resets at local midnight. The last call may overshoot and interrupted calls may lack usage data. This does not measure your remaining ChatGPT plan allowance.
+You publish, message buyers and take listings down yourself. WegDamit doesn’t need your marketplace passwords.
 
-Follow Listing → Review price → Prepare to publish. The Publish tab keeps the fields, export, marketplace link and local tracking controls together. Each marketplace has its own listed status.
+## Get started
 
-## Multiple photos and Codex detection
+1. **[Download the signed Mac app](https://github.com/jurekbarth/weg-damit/releases/download/v1.7/WegDamit-1.7-macOS.zip)**, unzip it and move WegDamit to Applications.
+2. **Choose a provider** in **AI settings → Routing** (⌘,). Use an existing Codex or Claude Code login, or set up Ollama locally. The provider tools and models are installed separately.
+3. **Drop photos from Finder.** Choose **Keep together** for one item, **One item per photo** for individual shots or **Group & draft with AI** for a mixed batch. Download iCloud originals to your Mac first.
+4. **Review and publish.** Add notes about wear, missing parts or pickup. For a single item, click **Research & write**. Check the facts and prices, then use **Prepare to publish** to copy the text, export photos and open the marketplace.
 
-Drop multiple Finder images onto the window and choose Group & draft with AI, One item per photo, or Keep together. The second and third choices work offline. New item keeps selected photos together. AI batch import groups and drafts automatically. If grouping fails, open the saved draft and choose Listing → Split into items… to retry. Existing text and notes stay on the first group. Review them before publishing.
+## Choose your AI
 
-AI settings shows the detected Codex executable. Test checks the ChatGPT login without generating a response. If necessary, paste the absolute executable path printed by `which codex` on this Mac, or choose it manually. Clear the path to resume automatic detection. Finder launches can have a different PATH from Terminal. WegDamit also checks Homebrew, common user installations, Node version managers and the Codex app. For Codex tasks, sign in with ChatGPT on each Mac.
+| If you want to… | Choose | Setup |
+|---|---|---|
+| Keep photos and drafts on your Mac | **Ollama** | Open **AI settings → Ollama → Setup instructions**. Start Ollama, pull a vision model such as `qwen3.5:9b`, then refresh the model list. |
+| Use your ChatGPT account | **Codex** (default) | Install the Codex CLI, sign in with ChatGPT and click **Test** under **AI settings → Codex**. |
+| Use your Claude account | **Claude Code** | Install and sign in to the Claude Code CLI. Test the login under **AI settings → Claude** and select Haiku, Sonnet or Opus. |
 
-## Distribution
+**Mix and match by task.** For example, use Ollama for photos, descriptions and replies, then use Codex for pricing alone. In that setup, only the product title goes to Codex. For fully offline use, select Ollama for every task, disable web research and enter your own price.
 
-Run `./release.sh` for signed, notarized Universal builds. The script checks the extracted ZIP with codesign, stapler and Gatekeeper before placing it in `build/verified`. The usual `./build.sh` is only for local development. Use the WegDamit notarytool profile in the macOS login keychain. It uses the same App Store Connect key as HyperTower. If the key rotates, refresh the profile using `xcrun notarytool store-credentials WegDamit --keychain "$HOME/Library/Keychains/login.keychain-db"` and the current HyperTower signing setup for team 35SW4ET5AE. Keep credentials out of the repository.
+Set the default first. Changing it resets the overrides for grouping, pricing and replies. WegDamit never switches to a cloud provider automatically. Check your settings on each Mac.
 
-To notarize an existing Developer ID signed build, run `./release.sh --archive /path/to/signed.zip`. For a signing-only test use `./release.sh --prepare`. Only distribute the verified ZIP.
+## Tips and troubleshooting
 
-## Background work in 1.2
+<details>
+<summary><strong>Review a batch, fix photo groups or pause work</strong></summary>
 
-While a provider runs, switch between items, edit text, review prices, or queue new imports and AI work. Jobs run one at a time and the status bar shows the queue. Stop all cancels the current job and clears waiting jobs. The queue is in memory only. Wait for queued imports to complete before quitting.
+AI batch import sends thumbnails to the grouping provider and pauses after grouping by default. Change this in AI settings or the drop dialog. Select a group in the bottom bar to edit its notes, title or price. Click a photo to inspect it, move it or create another group. If it’s the last photo, copy it to another group and delete the redundant draft. Uncheck a group to keep it without generating text.
 
-An incoming draft preserves changes made to titles, descriptions and prices. Changing notes during generation invalidates that result. Regenerate to include the new facts. Editing a conversation or listing during reply generation also discards the stale reply.
+**Resume** uses the current photos and notes. Enable **Pause between listings** to check each result. If several items ended up in one draft, use **Listing → Split into items…**. Existing text and notes stay with the first group. **Generate pending** continues untitled drafts.
 
-## Pause and review in 1.3
+Jobs run one at a time in the background. **Pause** takes effect after the current step. **Keep running** withdraws a pending pause. **Stop all** cancels the current job and clears the queue. Wait for imports to finish before quitting because the queue and pauses live only in memory.
 
-Pause waits for the current step to complete before the next request or queued job. Keep running withdraws a pending pause. Stop cancels work and clears any waiting jobs. If the last request finishes with nothing left to run, the queue simply finishes.
+</details>
 
-AI batch imports with multiple photos pause after grouping by default. Change this in AI settings or the drop dialog. Select a group in the bottom bar to edit notes, title or price. Click a photo to move it to another group or create a new group. Uncheck a group to keep its draft without generating it. Resume uses the current photos and notes. Turn on Pause between listings to review each result before continuing. Pauses and the queue last only while WegDamit stays open.
+<details>
+<summary><strong>Edit a listing, export a batch or manage buyer conversations</strong></summary>
 
-## Private sales in 1.4
+Answer questions in the notes before regenerating. Regeneration replaces the title and descriptions but keeps an existing asking price. Edits made while a draft is running are preserved. Changing notes invalidates the incoming draft. Editing a conversation or listing during reply generation discards the stale reply.
 
-The Listing and Publish copy buttons and the exported Anzeigen.txt include a fixed German private-sale clause for each nonempty description. It applies to existing drafts without changing stored text. Selecting only the editable body manually omits the footer. Previously published listings need to be updated separately. Disclose known defects accurately and check any custom legal text you added yourself.
+Use the Listing or Publish copy buttons to include the private-sale clause. Manually selecting just the editable text omits it. Check any custom wording and disclose known defects accurately. Already published listings need to be updated separately.
 
-## Bulk export in 1.6
+**Export All** supports all items, drafts, unsold items or current search results. The export captures the current state, including incomplete drafts, without waiting for queued jobs. It excludes private notes, minimum prices and conversations. Cancelling removes the unfinished export.
 
-Choose Export All in the sidebar, then all items, drafts only, unsold items or current search results. Choose a destination once. The new folder opens in Finder with one numbered subfolder per item. Each contains ordered JPEGs and Anzeigen.txt with the asking price and both marketplace descriptions. The export uses the current snapshot, including incomplete drafts. It does not wait for pending AI work or include private notes, minimum prices or conversations. Cancel removes the unfinished export.
+In **Replies**, pin the window above the marketplace and use **Save as sent** to keep context. History is per item, so clear the conversation when switching buyers.
 
-## Providers in 1.7
+</details>
 
-Go to AI settings → Routing. Existing installations keep Codex until you select another provider. Changing the default resets the task overrides. Choose individual providers for grouping, replies and pricing after selecting your default. There is no automatic cloud fallback. Check these settings on each Mac. Model files, credentials and search services are separate from the signed app.
+<details>
+<summary><strong>Research prices with Ollama and SearXNG</strong></summary>
 
-### Local processing
+For online research with local inference, start Docker Desktop or OrbStack and follow the optional SearXNG instructions under **AI settings → Ollama**. The setup creates a local service named `wegdamit-search` that restarts with Docker. Stop it with `docker stop wegdamit-search`. An existing local SearXNG installation with JSON output enabled also works. Adjust the loopback port if it differs from `18885`.
 
-Open AI settings → Ollama → Setup instructions for copyable commands. Start Ollama and pull a vision model such as `qwen3.5:9b`. Refresh the list and choose a model. WegDamit connects to 127.0.0.1:11434 and rejects remote model entries. For fully offline operation use Ollama for every task and disable web search. The daily budget includes local input and output tokens even though local inference has no API charge.
+SearXNG forwards product queries to search engines. Keep personal details out of titles. WegDamit uses Kleinanzeigen search snippets without directly downloading marketplace pages. The model selects comparable offers. WegDamit checks euro amounts, removes duplicates and filters extreme outliers. It needs at least two matches to calculate a median.
 
-For online pricing with local inference, start Docker Desktop or OrbStack, and follow the optional SearXNG instructions in the same panel. A local SearXNG installation with JSON output enabled also works. Set its loopback port if different from 18885. The setup command creates a Docker service named wegdamit-search, bound to localhost, that restarts with Docker. Stop it with `docker stop wegdamit-search`. The app sends product search terms to SearXNG, which sends them to search engines. The app does not directly download marketplace pages. Do not put personal information in product titles.
+Check the links for accessories, shipping costs, old prices and stale offers. Results are cached in memory for an hour per query. When search engines report failures with no results, searches pause for five minutes. If a separate pricing step fails, your draft stays available. Correct the title and use **Pricing → Refresh prices** to retry without rewriting the listing or changing your asking price.
 
-Local pricing uses Kleinanzeigen search snippets. The model picks comparable items, and the app checks prices against euro amounts in the snippets, drops duplicate matches and filters extreme outliers. The median requires at least two matches. Search snippets can be stale, truncated or misleading, especially for accessories, previous prices and shipping. Check linked listings before accepting a recommendation. If a separate pricing step fails, the German draft is retained. Correct the product title and use Pricing → Refresh prices to retry without rewriting the listing or changing its asking price.
+</details>
 
-### Claude Code
+<details>
+<summary><strong>Find Codex, check provider access and manage usage</strong></summary>
 
-Install and sign in to the official Claude Code CLI yourself. Test the login under AI settings → Claude. Pick Haiku, Sonnet or Opus. The app runs the CLI in restricted mode with structured output and no persistent session. Native web pricing permits WebSearch. Optional SearXNG pricing sends the public snippets and product title to Claude for comparison instead. When a cloud provider is selected for pricing alone, it receives the title without the photos or seller notes. Verify the signed-in account before sending private data, especially with a Team subscription. Account limits and extra usage settings still apply.
+Finder and Terminal can use different executable paths. If Codex isn’t detected, run `which codex` in Terminal and paste the absolute path into AI settings. Clear it to resume automatic detection. **Test** checks your ChatGPT login without generating a response. Select a specific image-capable model from the local Codex cache to adjust reasoning.
 
-For live checks with synthetic data use `./check.sh --live -provider Ollama -research NO`, `build/check --batch -provider Ollama -research NO`, and `build/check --market -provider Ollama`. Substitute Claude for Ollama to test Claude Code. The last check requires available offers and can fail when no suitable snippets are found.
+Codex uses an ephemeral session in a temporary directory with no API-key fallback. Claude Code runs in restricted mode with structured output and no persistent session. Native Claude pricing permits WebSearch. Optional SearXNG pricing sends the title and public search snippets to Claude.
 
-WegDamit caches successful SearXNG results in memory for one hour per query. When upstream engines report failures with no results, new searches pause for five minutes. A saved draft can still be exported. A newly generated description or price may be inaccurate even when a model runs locally.
+The optional daily token budget checks usage before each request and resets at local midnight. It counts reported input, cached tokens and output from completed WegDamit calls, including local inference. A final request may exceed the threshold and interrupted calls may report no usage. Your provider’s plan limits and extra usage settings still apply.
+
+</details>
+
+## Privacy and storage
+
+Ollama connects to `127.0.0.1:11434` and rejects remote model entries. Codex and Claude process data remotely. Check which account is signed in, especially on a work Mac.
+
+- **Listing generation** can share resized photos, notes and recent sale summaries with the selected provider. Codex can combine drafting and web research in one request.
+- **Replies** can share the message or screenshot, listing, private notes, price floor and recent conversation with the reply provider. Crop identifying details first. Review every draft for mistakes or private information before sharing it.
+- **Local storage** includes plain JSON and photo copies in `~/Library/Application Support/WegDamit`. Back up the entire folder and use only one app instance at a time. WegDamit runs unsandboxed so it can start the selected command-line tools.
+
+## Development
+
+<details>
+<summary><strong>Build and test from source</strong></summary>
+
+Install Xcode and configure `XDG_CACHE_HOME` in `~/.zshenv`. The development build targets Apple silicon and uses local signing. No package dependencies are required.
+
+```sh
+./build.sh
+open build/WegDamit.app
+./check.sh
+```
+
+The default checks run offline. Optional live checks use synthetic data and may consume provider allowance. Use `./check.sh --live` or `./check.sh --prices` for Codex. For Ollama, run the following commands. Substitute `Claude` to test Claude Code. The market check requires suitable live offers.
+
+```sh
+./check.sh --live -provider Ollama -research NO
+build/check --batch -provider Ollama -research NO
+build/check --market -provider Ollama
+```
+
+</details>
+
+<details>
+<summary><strong>Sign and notarize a Universal release</strong></summary>
+
+Run `./release.sh` with the WegDamit notarytool profile in the macOS login keychain. The script signs the Universal app with Developer ID, notarizes it, staples the ticket and checks the extracted ZIP with codesign, stapler and Gatekeeper. Distribute only the verified ZIP in `build/verified`.
+
+To notarize an existing Developer ID signed build, run `./release.sh --archive /path/to/signed.zip`. For a signing-only test use `./release.sh --prepare`. If the signing key rotates, refresh the WegDamit profile using the current HyperTower setup for team 35SW4ET5AE and `xcrun notarytool store-credentials WegDamit --keychain "$HOME/Library/Keychains/login.keychain-db"`. Keep credentials out of the repository.
+
+</details>
